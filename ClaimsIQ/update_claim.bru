@@ -1,0 +1,27 @@
+meta {
+  name: update_claim
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/claims/10
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "policy_id": 5,
+    "claim_number": "CLM20260003",
+    "incident_date": "2026-12-20",
+    "claim_amount": "50000.50",
+    "description": "Lasik Surgery",
+    "status" : "UNDER_REVIEW"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

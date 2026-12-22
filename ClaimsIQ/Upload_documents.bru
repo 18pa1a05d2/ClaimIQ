@@ -1,0 +1,21 @@
+meta {
+  name: Upload_documents
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:8000/claims/101/documents
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  : @file(/Users/mahalakshmiputti/Downloads/sample_medical_report.pdf)
+  file: File @contentType(medical_report.pdf)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
