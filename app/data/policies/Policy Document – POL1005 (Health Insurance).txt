@@ -1,0 +1,46 @@
+HEALTH INSURANCE POLICY DOCUMENT
+
+Policy ID: 5
+Policy Number: POL1005
+Customer ID: 5
+Policy Type: HEALTH
+Policy Status: ACTIVE
+
+1. Policy Details
+Field	Details
+Policy Number	POL1005
+Customer ID	5
+Policy Type	Health Insurance
+Coverage Amount	700,000
+Policy Start Date	15-Jan-2026
+Policy End Date	14-Jan-2027
+Policy Status	ACTIVE
+2. Coverage Information
+
+This policy provides health insurance coverage up to 700,000 for eligible medical and healthcare expenses, subject to the insurance agreement.
+
+3. Policy Benefits
+Eligible hospitalization expenses.
+Covered medical procedures and treatments.
+Eligible healthcare expenses.
+Additional benefits as specified in the final policy agreement.
+4. Policy Period
+Start Date: 15-Jan-2026
+End Date: 14-Jan-2027
+Policy Duration: One year
+Current Status: ACTIVE
+5. Policy Conditions
+All claims are subject to the insurer's terms and conditions.
+The policyholder must submit valid supporting documents for claims.
+Coverage is limited to the approved policy amount and applicable sub-limits.
+Renewal is subject to the insurer's renewal conditions.
+6. Declaration
+
+This document represents a sample health insurance policy record.
+
+Policy Number: POL1005
+Status: ACTIVE
+
+Authorized Signature: __________________
+
+Date of Issue: __________________

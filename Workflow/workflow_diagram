@@ -1,35 +1,56 @@
-ClaimIQ/
+app/
 │
-├── app/
-│   ├── main.py
-│   ├── api/
-│   │   └── claims.py
-│   │
-│   ├── models/
-│   │   ├── customer.py
-│   │   ├── policy.py
-│   │   ├── claim.py
-│   │   └── claim_analysis.py
-│   │
-│   ├── services/
-│   │   └── claim_service.py
-│   │
-│   ├── agents/
-│   │   ├── document_agent.py
-│   │   ├── eligibility_agent.py
-│   │   ├── fraud_agent.py
-│   │   └── assessment_agent.py
-│   │
-│   ├── workflows/
-│   │   └── claim_workflow.py
-│   │
-│   ├── rag/
-│   │   └── retriever.py
-│   │
-│   └── database/
-│       └── connection.py
+├── api/
+│   └── claims.py
 │
-├── data/
-├── tests/
-├── requirements.txt
-└── README.md
+├── models/
+│   ├── claims.py
+│   └── claim_analysis.py
+│
+├── agents/
+│   ├── document_agent.py
+│   ├── eligibility_agent.py
+│   ├── fraud_agent.py
+│   └── assessment_agent.py
+│
+├── services/
+│   ├── claim_service.py
+│   └── document_processing/
+│       └── document_service.py
+│
+├── rag/
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   └── retriever.py
+│
+├── workflows/
+│   ├── claim_workflow.py
+│   └── state.py
+│
+├── guardrails/
+│   ├── input_validation.py
+│   ├── output_validation.py
+│   └── pii_detection.py
+│
+├── evaluations/
+│   ├── datasets.py
+│   ├── rag_evaluation.py
+│   └── agent_evaluation.py
+│
+└── main.py
+
+
+Request field	Document evidence
+policy_id	Policy document / DB
+incident_date	Discharge summary / accident evidence
+claim_amount	Hospital bill
+description	Discharge summary
+Policy validity	Policy document
+Coverage eligibility	Policy document
+Patient identity	Hospital bill + discharge summary
+
+Decision	Meaning
+ELIGIBLE	All required validations passed; proceed to approval workflow.
+INELIGIBLE	A verified policy or contractual condition makes the claim ineligible.
+NEEDS_REVIEW	Conflicting information or potential inconsistencies require investigation.
+INFORMATION_REQUIRED	Documents or necessary information are missing.

@@ -1,0 +1,46 @@
+LIFE INSURANCE POLICY DOCUMENT
+
+Policy ID: 4
+Policy Number: POL1004
+Customer ID: 3
+Policy Type: LIFE
+Policy Status: ACTIVE
+
+1. Policy Details
+Field	Details
+Policy Number	POL1004
+Customer ID	3
+Policy Type	Life Insurance
+Coverage Amount	1,000,000
+Policy Start Date	01-Mar-2026
+Policy End Date	28-Feb-2027
+Policy Status	ACTIVE
+2. Coverage Information
+
+This policy provides life insurance coverage up to the specified coverage amount of 1,000,000, subject to the terms and conditions of the insurance contract.
+
+3. Policy Benefits
+Life insurance protection during the covered policy period.
+Eligible death benefit as specified in the contract.
+Nominee or beneficiary benefit, subject to policy conditions.
+Other benefits, if included in the final insurance agreement.
+4. Nominee Information
+Field	Details
+Nominee Name	[To be provided]
+Relationship	[To be provided]
+Nominee Contact	[To be provided]
+5. Policy Conditions
+The policyholder must provide accurate personal information.
+Nominee details should be maintained and updated where required.
+Claims are subject to policy terms and applicable exclusions.
+Coverage remains subject to the recorded policy period and contractual conditions.
+6. Declaration
+
+This document represents a sample life insurance policy record.
+
+Policy Number: POL1004
+Status: ACTIVE
+
+Authorized Signature: __________________
+
+Date of Issue: __________________

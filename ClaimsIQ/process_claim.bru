@@ -1,0 +1,15 @@
+meta {
+  name: process_claim
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:8000/claims/1/process
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

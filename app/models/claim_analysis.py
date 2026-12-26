@@ -10,5 +10,5 @@ class Claim_Analysis(Base):
     claim_id = Column(BigInteger, ForeignKey("claims.claims_id"), nullable=False)
     agent_name = Column(String, nullable=False)
     analysis_result = Column(JSONB, nullable=False)
-    confidence_score = Column(Numeric, nullable=False)
+    confidence_score = Column(Numeric, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)

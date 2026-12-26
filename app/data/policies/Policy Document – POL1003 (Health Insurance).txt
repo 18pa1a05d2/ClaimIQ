@@ -1,0 +1,51 @@
+HEALTH INSURANCE POLICY DOCUMENT
+
+Policy ID: 3
+Policy Number: POL1003
+Customer ID: 3
+Policy Type: HEALTH
+Policy Status: EXPIRED
+
+1. Policy Details
+Field	Details
+Policy Number	POL1003
+Customer ID	3
+Policy Type	Health Insurance
+Coverage Amount	300,000
+Policy Start Date	01-Jan-2025
+Policy End Date	31-Dec-2025
+Policy Status	EXPIRED
+2. Coverage Information
+
+This policy was issued with a maximum coverage amount of 300,000 for eligible healthcare expenses, subject to the original policy terms and conditions.
+
+3. Policy Period
+Effective Date: 01-Jan-2025
+Expiry Date: 31-Dec-2025
+Current Status: EXPIRED
+4. Policy Benefits
+
+During the applicable coverage period, eligible benefits may have included:
+
+Hospitalization expenses.
+Covered medical treatments.
+Eligible healthcare services.
+Other benefits specified in the original insurance agreement.
+5. Expiry Information
+
+This policy has expired as per the recorded end date of 31-Dec-2025.
+
+Any claim relating to the policy must be evaluated according to the original contract and applicable claim conditions.
+
+Renewal or reinstatement is subject to insurer approval.
+
+6. Declaration
+
+This document represents a sample expired health insurance policy record.
+
+Policy Number: POL1003
+Status: EXPIRED
+
+Authorized Signature: __________________
+
+Date of Issue: __________________

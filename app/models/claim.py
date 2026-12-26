@@ -13,3 +13,4 @@ class Claims(Base):
     description = Column(String, nullable=True)
     status = Column(String, default="SUBMITTED", nullable=False)
     created_at = Column(Date)
+    processing_status = Column(String,default="NOT_STARTED",nullable=False)

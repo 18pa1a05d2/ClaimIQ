@@ -3,3 +3,14 @@ uvicorn
 sqlalchemy
 psycopg2
 python-multipart
+pymupdf
+pytesseract
+pillow
+langchain-groq
+langchain
+langchain-core
+python-dotenv
+langchain-chroma
+chromadb
+sentence-transformers
+langchain-community

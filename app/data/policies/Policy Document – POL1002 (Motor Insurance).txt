@@ -1,0 +1,47 @@
+MOTOR INSURANCE POLICY DOCUMENT
+
+Policy ID: 2
+Policy Number: POL1002
+Customer ID: 2
+Policy Type: MOTOR
+Policy Status: ACTIVE
+
+1. Policy Details
+Field	Details
+Policy Number	POL1002
+Customer ID	2
+Policy Type	Motor Insurance
+Coverage Amount	800,000
+Policy Start Date	01-Feb-2026
+Policy End Date	31-Jan-2027
+Policy Status	ACTIVE
+2. Coverage Information
+
+This policy provides motor insurance coverage up to 800,000, subject to the coverage selected and the terms and conditions of the insurance agreement.
+
+3. Policy Benefits
+Covered accidental vehicle damage.
+Eligible third-party liability coverage, if included.
+Covered vehicle loss or damage, subject to policy terms.
+Other benefits specified in the final policy schedule.
+4. Vehicle Information
+Field	Details
+Vehicle Registration Number	[To be provided]
+Vehicle Make	[To be provided]
+Vehicle Model	[To be provided]
+Vehicle Year	[To be provided]
+5. Policy Conditions
+The policyholder must provide accurate vehicle information.
+Claims must follow the insurer's claim submission process.
+Coverage is subject to the policy exclusions and conditions.
+The policy must be renewed before expiry to maintain continuous coverage.
+6. Declaration
+
+This document represents a sample motor insurance policy record.
+
+Policy Number: POL1002
+Status: ACTIVE
+
+Authorized Signature: __________________
+
+Date of Issue: __________________

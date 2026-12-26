@@ -1,0 +1,15 @@
+meta {
+  name: get_claim_processing_status
+  type: http
+  seq: 7
+}
+
+get {
+  url: http://localhost:8000/claims/1/process
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
