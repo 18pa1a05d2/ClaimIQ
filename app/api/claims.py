@@ -222,12 +222,11 @@ def process_claim(
             eligibility_input, policy_details
         )
 
-        # 10. Save Eligibility Agent result
-        eligibility_data = (
-            eligibility_result.model_dump(mode="json")
-            if hasattr(eligibility_result, "model_dump")
-            else {"result": eligibility_result}
-        )
+        # 10. Convert Eligibility Result into JSON-compatible dictionary
+        if hasattr(eligibility_result, "model_dump"):
+            eligibility_data = eligibility_result.model_dump(mode="json")
+        else:
+            eligibility_data = {"result": eligibility_result}
 
         eligibility_analysis = Claim_Analysis(
             claim_id=id,

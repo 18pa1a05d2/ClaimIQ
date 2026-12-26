@@ -1,6 +1,7 @@
 
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
+from app.schemas.claim import EligibilityResult
 
 
 llm = ChatGroq(
@@ -52,8 +53,12 @@ def generate_response(claim_details, policy_details, retrieved_docs):
     Provide your response in a structured format.
     """)
 
+    structured_llm = llm.with_structured_output(
+      EligibilityResult
+    )
+
     # 3. Create LLM chain
-    chain = prompt | llm
+    chain = prompt | structured_llm
 
     # 4. Generate response
     response = chain.invoke({
@@ -62,4 +67,4 @@ def generate_response(claim_details, policy_details, retrieved_docs):
         "context": context
     })
 
-    return response.content
+    return response

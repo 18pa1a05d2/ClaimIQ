@@ -8,13 +8,13 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 print(f"BASE directory is : {BASE_DIR}")
 
-VECTOR_DB_PATH = BASE_DIR / "data" / "vector_store"
+VECTOR_DB_PATH = BASE_DIR/ "app" / "data" / "vector_store"
 
 
 def get_retriever(policy_id: int):
     print("get retriever method")
     embedding_function = ClaimEmbeddings()
-
+    print(f"Requested Policy ID: {policy_id}")
     vector_db = Chroma(
         collection_name="claimiq_policies",
         embedding_function=embedding_function,

@@ -20,4 +20,18 @@ def create_vector_store(chunks):
         persist_directory=str(VECTOR_DB_PATH)
     )
 
+     # Delete previous collection
+    vector_db.delete_collection()
+
+    print("Old collection deleted")
+
+    # Create a fresh collection
+    vector_db = Chroma.from_documents(
+        documents=chunks,
+        embedding=embedding_function,
+        collection_name="claimiq_policies",
+        persist_directory=str(VECTOR_DB_PATH)
+    )
+
+
     return vector_db

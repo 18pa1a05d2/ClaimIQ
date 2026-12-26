@@ -9,12 +9,12 @@ def process_rag_query(claim_details, policy_details):
 
     # 1. Load policy documents
     documents = load_policy_documents()
-
     # 2. Split documents
     chunks = split_documents(documents)
 
     # 3. Create vector store
     create_vector_store(chunks)
+
 
     # 4. Retrieve relevant policy information
     print("process rag_query method")
@@ -32,9 +32,14 @@ def process_rag_query(claim_details, policy_details):
         policy_details=policy_details,
         retrieved_docs=retrieved_docs
     )
-    response = response.replace("\u202f", " ")
 
     return {
-        "retrieved_documents": retrieved_docs,
-        "generated_response": response
+        "retrieved_documents": [
+        {
+            "page_content": doc.page_content,
+            "metadata": doc.metadata
+        }
+        for doc in retrieved_docs
+    ],
+        "generated_response": response.model_dump(mode="json")
     }
