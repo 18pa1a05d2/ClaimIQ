@@ -3,7 +3,7 @@ from langgraph.types import interrupt
 
 def fraud_human_review_node(state):
 
-    fraud_result = state["fraud_detection_result"]
+    fraud_result = state["fraud_result"]
 
     review_request = {
         "review_type": "FRAUD",

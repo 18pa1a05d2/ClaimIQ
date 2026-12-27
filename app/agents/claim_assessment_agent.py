@@ -138,7 +138,7 @@ def assess_claim(assessment_input):
             {eligibility_result}
 
             FRAUD DETECTION RESULT:
-            {fraud_detection_result}
+            {fraud_result}
 
             Evaluate the financial expenses, policy coverage,
             applicable deductions and supporting evidence.
@@ -156,7 +156,7 @@ def assess_claim(assessment_input):
         "policy_details": str(assessment_input["policy_details"]),
         "extracted_documents": str(assessment_input["extracted_documents"]),
         "eligibility_result": str(assessment_input["eligibility_result"]),
-        "fraud_detection_result": str(assessment_input["fraud_detection_result"])
+        "fraud_result": str(assessment_input["fraud_result"])
     })
 
     print(f"response : {response}")

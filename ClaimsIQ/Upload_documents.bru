@@ -5,14 +5,13 @@ meta {
 }
 
 post {
-  url: http://localhost:8000/claims/101/documents
+  url: http://localhost:8000/claims/1/documents
   body: multipartForm
   auth: inherit
 }
 
 body:multipart-form {
-  : @file(/Users/mahalakshmiputti/Downloads/sample_medical_report.pdf)
-  file: File @contentType(medical_report.pdf)
+  file: @file(/Users/mahalakshmiputti/Downloads/discharge_summary.pdf) @contentType(discharge_summary.pdf)
 }
 
 settings {

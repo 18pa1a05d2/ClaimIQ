@@ -3,6 +3,7 @@ from app.workflows.nodes.helper import convert_to_dict
 
 
 def document_extraction_node(state):
+    print("executing document extraction node")
 
     result = extract_claim_information(
         state["extracted_documents"]

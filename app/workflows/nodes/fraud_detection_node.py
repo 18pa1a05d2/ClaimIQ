@@ -8,7 +8,7 @@ def fraud_detection_node(state):
         "claim_details": state["claim_details"],
 
         "extracted_documents":
-            state["document_extraction_result"],
+            state["extracted_documents"],
 
         "policy_details":
             state["policy_details"],
@@ -19,5 +19,5 @@ def fraud_detection_node(state):
     result = detect_fraud(detect_fraud_input)
 
     return {
-        "fraud_detection_result": convert_to_dict(result)
+        "fraud_result": convert_to_dict(result)
     }

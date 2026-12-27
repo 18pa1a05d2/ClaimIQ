@@ -19,6 +19,7 @@ from app.agents.fraud_detection_agent import detect_fraud
 from app.agents.claim_assessment_agent import assess_claim
 from app.workflows.claim_workflow import ClaimWorkFlow
 from langgraph.types import Command
+import traceback
 
 router = APIRouter()
 UPLOAD_DIR = "uploads/claims"
@@ -276,7 +277,7 @@ def process_claim(
                 workflow_result["eligibility_result"],
 
             "FraudDetectionAgent":
-                workflow_result["fraud_detection_result"],
+                workflow_result["fraud_result"],
 
             "ClaimAssessmentAgent":
                 workflow_result["claim_assessment_result"]
@@ -402,7 +403,7 @@ def submit_human_review(
         agent_results = {
             "DocumentAgent": result["document_extraction_result"],
             "EligibilityAgent": result["eligibility_result"],
-            "FraudDetectionAgent": result["fraud_detection_result"],
+            "FraudDetectionAgent": result["fraud_result"],
             "ClaimAssessmentAgent": result["claim_assessment_result"]
         }
 
@@ -429,6 +430,8 @@ def submit_human_review(
     except Exception as e:
 
         db.rollback()
+
+        traceback.print_exc()
 
         raise HTTPException(
             status_code=500,

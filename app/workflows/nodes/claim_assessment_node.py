@@ -15,7 +15,7 @@ def claim_assessment_node(state):
         
         "eligibility_result": state["eligibility_result"],
 
-        "fraud_detection_result": state["fraud_detection_result"],
+        "fraud_result": state["fraud_result"],
     }
 
     result = assess_claim(assess_claim_input)

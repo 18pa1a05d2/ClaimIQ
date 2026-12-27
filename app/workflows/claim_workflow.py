@@ -10,6 +10,48 @@ from app.workflows.nodes.fraud_human_review_node import fraud_human_review_node
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
 checkpointer = InMemorySaver()
+def check_eligibility_review(state: ClaimState):
+
+
+    eligibility_result = state["eligibility_result"]
+    print(f"eliginility Result : {eligibility_result}")
+
+    status = eligibility_result["generated_response"]["eligibility_status"]
+
+    print("Eligibility keys:", eligibility_result.keys())
+    print("Eligibility status:", status)
+
+    if status in ["PENDING_REVIEW", "INSUFFICIENT_INFORMATION"]:
+        return "eligibility_human_review"
+
+    return "fraud_detection"
+
+def check_fraud_review(state: ClaimState):
+
+    fraud_result = state["fraud_result"]
+
+    status = fraud_result["fraud_status"]
+
+    if status in [
+        "SUSPICIOUS",
+        "REQUIRES_INVESTIGATION",
+        "INSUFFICIENT_INFORMATION"
+    ]:
+        return "fraud_human_review"
+
+    elif status == "NO_SIGNIFICANT_INDICATORS":
+        return "claim_assessment"
+
+    return "fraud_human_review"
+
+def check_fraud_human_response(state: ClaimState):
+
+    decision = state["fraud_human_review"]["decision"]
+
+    if decision == "APPROVED":
+        return "claim_assessment"
+
+    return "end"
 class ClaimWorkFlow:
     def __init__(self):
         #1. Intialize graph
@@ -26,10 +68,29 @@ class ClaimWorkFlow:
         #3. Define Execution Sequence
         workflow.add_edge(START, "document_extraction")
         workflow.add_edge("document_extraction","eligibility")
-        workflow.add_edge("eligibility","eligibility_human_review")
+        workflow.add_conditional_edges(
+            "eligibility",
+            check_eligibility_review,
+            {
+                "eligibility_human_review": "eligibility_human_review",
+                "fraud_detection": "fraud_detection"
+            }
+        )
         workflow.add_edge("eligibility_human_review", "fraud_detection")
-        workflow.add_edge("fraud_detection","fraud_human_review")
-        workflow.add_edge("fraud_human_review","claim_assessment")
+        workflow.add_conditional_edges(
+            "fraud_detection",
+            check_fraud_review,
+            {
+                "fraud_human_review": "fraud_human_review",
+                "claim_assessment": "claim_assessment"
+            }
+        )
+        workflow.add_conditional_edges("fraud_human_review",check_fraud_human_response,
+        {
+            "claim_assessment": "claim_assessment",
+            "end": END
+        }
+)
         workflow.add_edge("claim_assessment", END)
 
         #4. Compile graph

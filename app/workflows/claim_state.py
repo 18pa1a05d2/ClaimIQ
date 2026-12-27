@@ -13,7 +13,7 @@ class ClaimState(TypedDict):
     # Agent outputs
     document_extraction_result: Optional[dict]
     eligibility_result: Optional[dict]
-    fraud_detection_result: Optional[dict]
+    fraud_result: Optional[dict]
     claim_assessment_result: Optional[dict]
     eligibility_human_review: dict
     fraud_human_review: dict

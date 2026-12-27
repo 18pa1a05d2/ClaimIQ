@@ -1,0 +1,25 @@
+meta {
+  name: Eligibility_human_review
+  type: http
+  seq: 8
+}
+
+post {
+  url: http://localhost:8000/claims/1/human-review
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    // for Eligibility use CONFIRM for FRAUD use APPROVED
+    "decision": "APPROVED",
+    "comments": "Policy eligibility verified.",
+    "reviewer_id": 101
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
