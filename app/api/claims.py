@@ -7,7 +7,7 @@ from app.models.claim_analysis import Claim_Analysis
 from app.models.policy import Policy
 from app.models.customer import Customers
 from app.models.claim_document import ClaimDocument
-from app.schemas.claim import ClaimCreate, ClaimUpdate
+from app.schemas.claim import ClaimCreate, ClaimUpdate, HumanReviewRequest
 import os
 import shutil
 import uuid
@@ -18,6 +18,7 @@ from app.models.policy import Policy
 from app.agents.fraud_detection_agent import detect_fraud
 from app.agents.claim_assessment_agent import assess_claim
 from app.workflows.claim_workflow import ClaimWorkFlow
+from langgraph.types import Command
 
 router = APIRouter()
 UPLOAD_DIR = "uploads/claims"
@@ -241,9 +242,29 @@ def process_claim(
          # 10. Initialize and execute Claim Workflow
         claim_workflow = ClaimWorkFlow()
 
+        config = {
+            "configurable": {
+                "thread_id": f"claim-{id}"
+            }
+        }
+
         workflow_result = claim_workflow.execute(
-            initial_state
+            initial_state, config
         )
+
+        if workflow_result.get("__interrupt__"):
+
+            interrupt_data = workflow_result["__interrupt__"][0].value
+
+            claim.processing_status = "PENDING_HUMAN_REVIEW"
+            db.commit()
+
+            return {
+                "claim_id": id,
+                "processing_status": "PENDING_HUMAN_REVIEW",
+                "workflow_run_id": f"claim-{id}",
+                "review_details": interrupt_data
+            }
 
         # 11. Collect all agent results
         agent_results = {
@@ -324,4 +345,93 @@ def get_claim_processing_status(
         "processing_status": claim.processing_status,
         "message": "Claim processing status retrieved successfully"
     }
+
+@router.post("/claims/{id}/human-review")
+def submit_human_review(
+    id: int,
+    review: HumanReviewRequest,
+    db: Session = Depends(get_db)
+):
+
+    claim = db.query(Claims).filter(
+        Claims.claims_id == id
+    ).first()
+
+    if not claim:
+        raise HTTPException(
+            status_code=404,
+            detail="Claim not found"
+        )
+
+    claim_workflow = ClaimWorkFlow()
+
+    config = {
+        "configurable": {
+            "thread_id": f"claim-{id}"
+        }
+    }
+
+    human_response = {
+        "decision": review.decision,
+        "comments": review.comments,
+        "reviewer_id": review.reviewer_id
+    }
+
+    try:
+
+        result = claim_workflow.resume(
+            human_response,
+            config
+        )
+
+        # Check whether another human review is required
+        if result.get("__interrupt__"):
+
+            interrupt_data = result["__interrupt__"][0].value
+
+            claim.processing_status = "PENDING_HUMAN_REVIEW"
+            db.commit()
+
+            return {
+                "claim_id": id,
+                "processing_status": "PENDING_HUMAN_REVIEW",
+                "review_details": interrupt_data
+            }
+
+        # Workflow completed: save final agent results
+        agent_results = {
+            "DocumentAgent": result["document_extraction_result"],
+            "EligibilityAgent": result["eligibility_result"],
+            "FraudDetectionAgent": result["fraud_detection_result"],
+            "ClaimAssessmentAgent": result["claim_assessment_result"]
+        }
+
+        for agent_name, agent_result in agent_results.items():
+
+            analysis = Claim_Analysis(
+                claim_id=id,
+                agent_name=agent_name,
+                analysis_result=agent_result,
+                confidence_score=None
+            )
+
+            db.add(analysis)
+
+        claim.processing_status = "COMPLETED"
+        db.commit()
+
+        return {
+            "claim_id": id,
+            "processing_status": "COMPLETED",
+            "agent_results": agent_results
+        }
+
+    except Exception as e:
+
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail=f"Human review processing failed: {str(e)}"
+        )
 

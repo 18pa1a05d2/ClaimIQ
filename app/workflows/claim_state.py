@@ -15,6 +15,8 @@ class ClaimState(TypedDict):
     eligibility_result: Optional[dict]
     fraud_detection_result: Optional[dict]
     claim_assessment_result: Optional[dict]
+    eligibility_human_review: dict
+    fraud_human_review: dict
 
     # Workflow management
     processing_status: str

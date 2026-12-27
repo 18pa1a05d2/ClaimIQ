@@ -188,3 +188,9 @@ class ClaimAssessmentResult(BaseModel):
         ge=0,
         le=1
     )
+
+class HumanReviewRequest(BaseModel):
+
+    decision: str
+    comments: Optional[str] = None
+    reviewer_id: int
