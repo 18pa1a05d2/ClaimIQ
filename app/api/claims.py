@@ -17,6 +17,7 @@ from app.agents.eligibility_agent import evaluate_eligibility
 from app.models.policy import Policy
 from app.agents.fraud_detection_agent import detect_fraud
 from app.agents.claim_assessment_agent import assess_claim
+from app.workflows.claim_workflow import ClaimWorkFlow
 
 router = APIRouter()
 UPLOAD_DIR = "uploads/claims"
@@ -144,9 +145,7 @@ def process_claim(
             status_code=404,
             detail="Policy not found for this claim"
         )
-    claim.processing_status = "PROCESSING"
-    db.commit()
-    # 2. Retrieve all documents attached to this claim
+
     documents = db.query(ClaimDocument).filter(
         ClaimDocument.claim_id == id
     ).all()
@@ -157,10 +156,14 @@ def process_claim(
             detail="No documents attached to this claim"
         )
 
-    # 3. Extract text from each document
-    extracted_documents = []
 
     try:
+
+        # 4. Update processing status
+        claim.processing_status = "PROCESSING"
+        db.commit()
+
+        extracted_documents = []
 
         for document in documents:
 
@@ -180,26 +183,8 @@ def process_claim(
                 "document_name": document.document_name,
                 "extracted_pages": extracted_pages
             })
-        # 5. Send extracted documents to LLM
-        llm_response = extract_claim_information(
-            extracted_documents
-        )
 
-        # 6. Convert Pydantic response into dictionary
-        analysis_data = llm_response.model_dump(mode="json")
-
-        # 7. Save LLM response in claim_analysis table
-        new_analysis = Claim_Analysis(
-            claim_id=id,
-            agent_name="DocumentAgent",
-            analysis_result=analysis_data,
-            confidence_score=None
-        )
-
-        db.add(new_analysis)
-
-        # 8. Prepare input for Eligibility Agent
-        print("Rag call started")
+        # 6. Prepare policy details
         policy_details = {
             "policy_id": policy.policy_id,
             "policy_number": policy.policy_number,
@@ -209,41 +194,17 @@ def process_claim(
             "end_date": str(policy.end_date),
             "status": policy.status
         }
-        eligibility_input = {
+
+        # 7. Prepare claim details
+        claim_details = {
             "claim_id": claim.claims_id,
             "claim_number": claim.claim_number,
-            "claim_amount": claim.claim_amount,
+            "claim_amount": float(claim.claim_amount),
             "incident_date": str(claim.incident_date),
-            "description": claim.description,
-            "extracted_documents": analysis_data,
-            "policy_details": policy_details
+            "description": claim.description
         }
 
-        # 9. Call Eligibility Agent (RAG)
-        eligibility_result = evaluate_eligibility(
-            eligibility_input, policy_details
-        )
-
-        # 10. Convert Eligibility Result into JSON-compatible dictionary
-        if hasattr(eligibility_result, "model_dump"):
-            eligibility_data = eligibility_result.model_dump(mode="json")
-        else:
-            eligibility_data = {"result": eligibility_result}
-
-        eligibility_analysis = Claim_Analysis(
-            claim_id=id,
-            agent_name="EligibilityAgent",
-            analysis_result=eligibility_data,
-            confidence_score=None
-        )
-
-        db.add(eligibility_analysis)
-
-        db.commit()
-
-        #invoke fraud detection agent
-        print("invoking fraud detection agent")
-
+        # 8. Fetch historical claims
         historical_claims = db.query(Claims).filter(
             Claims.policy_id == claim.policy_id,
             Claims.claims_id != claim.claims_id
@@ -259,81 +220,71 @@ def process_claim(
             }
             for c in historical_claims
         ]
-        fraud_input = {
-            "claim_details": {
-                "claim_id": claim.claims_id,
-                "claim_number": claim.claim_number,
-                "claim_amount": float(claim.claim_amount),
-                "incident_date": str(claim.incident_date),
-                "description": claim.description
-            },
+
+        print("CLAIM DETAILS:", claim_details)
+        print("CLAIM DETAIL KEYS:", claim_details.keys())
+
+        # 9. Prepare initial LangGraph State
+        initial_state = {
+
+            "claim_id": claim.claims_id,
+
+            "claim_details": claim_details,
 
             "policy_details": policy_details,
 
-            "extracted_documents": analysis_data,
+            "extracted_documents": extracted_documents,
 
             "historical_claims": historical_claims
         }
 
-        fraud_agent_response = detect_fraud(
-            fraud_input
+         # 10. Initialize and execute Claim Workflow
+        claim_workflow = ClaimWorkFlow()
+
+        workflow_result = claim_workflow.execute(
+            initial_state
         )
 
-        # 6. Convert Pydantic response into dictionary
-        fraud_detection_result = fraud_agent_response.model_dump(mode="json")
+        # 11. Collect all agent results
+        agent_results = {
 
-        if hasattr(fraud_detection_result, "model_dump"):
-            fraud_detection_data = fraud_detection_result.model_dump(mode="json")
-        else:
-            fraud_detection_data = {"result": fraud_detection_result}
-        # 7. Save LLM response in claim_analysis table
-        new_analysis = Claim_Analysis(
-            claim_id=id,
-            agent_name="FraudDetectionAgent",
-            analysis_result=fraud_detection_data,
-            confidence_score=None
-        )
+            "DocumentAgent":
+                workflow_result["document_extraction_result"],
 
-        db.add(new_analysis)
+            "EligibilityAgent":
+                workflow_result["eligibility_result"],
 
-        #invoke claim_assessment agent to asses the claim
+            "FraudDetectionAgent":
+                workflow_result["fraud_detection_result"],
 
-        assessment_input = {
-
-            "claim_details": {
-                "claim_id": claim.claims_id,
-                "claim_number": claim.claim_number,
-                "claim_amount": float(claim.claim_amount),
-                "incident_date": str(claim.incident_date),
-                "description": claim.description
-            },
-
-            "policy_details": policy_details,
-
-            "extracted_documents": analysis_data,
-
-            "eligibility_result": eligibility_result,
-
-            "fraud_detection_result": fraud_detection_result
-
+            "ClaimAssessmentAgent":
+                workflow_result["claim_assessment_result"]
         }
 
-        assessment_agent_response = assess_claim(assessment_input)
+        # 12. Save all agent results in Claim_Analysis
+        for agent_name, result in agent_results.items():
 
-        claim_assessment_result = assessment_agent_response.model_dump(mode="json")
-        if hasattr(claim_assessment_result, "model_dump"):
-            claim_assessment_result_data = claim_assessment_result.model_dump(mode="json")
-        else:
-            claim_assessment_result_data = {"result": claim_assessment_result}
-        # 7. Save LLM response in claim_analysis table
-        new_analysis = Claim_Analysis(
-            claim_id=id,
-            agent_name="ClaimAssessmentAgent",
-            analysis_result=claim_assessment_result_data,
-            confidence_score=None
-        )
+            analysis = Claim_Analysis(
+                claim_id=id,
+                agent_name=agent_name,
+                analysis_result=result,
+                confidence_score=None
+            )
 
-        db.add(new_analysis)
+            db.add(analysis)
+
+        # 13. Update claim processing status
+        claim.processing_status = "COMPLETED"
+
+        db.commit()
+
+        return {
+            "message": "Claim processed successfully",
+            "claim_id": id,
+            "processing_status": claim.processing_status,
+            "agent_results": agent_results
+        }
+
 
 
     except Exception as e:
@@ -348,15 +299,6 @@ def process_claim(
             status_code=500,
             detail=f"Document processing failed: {str(e)}"
         )
-
-
-    # 4. Return extracted information
-    print("Updating the status to COMPLETED")
-    claim.processing_status = "COMPLETED"
-    db.commit()
-    return {
-        "Processed the claim status successfully"
-    }
 
 @router.get("/claims/{id}/process")
 def get_claim_processing_status(

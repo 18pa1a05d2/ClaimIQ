@@ -21,6 +21,8 @@ def get_retriever(policy_id: int):
         persist_directory=str(VECTOR_DB_PATH)
     )
 
+    data = vector_db.get()
+
     retriever = vector_db.as_retriever(
         search_type="similarity",
         search_kwargs={

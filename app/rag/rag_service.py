@@ -15,13 +15,10 @@ def process_rag_query(claim_details, policy_details):
     # 3. Create vector store
     create_vector_store(chunks)
 
-
     # 4. Retrieve relevant policy information
-    print("process rag_query method")
     retriever = get_retriever(
         policy_id=policy_details["policy_id"]
     )
-
     retrieved_docs = retriever.invoke(
         claim_details["description"]
     )
