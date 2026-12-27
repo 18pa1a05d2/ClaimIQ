@@ -1,26 +1,7 @@
 from pydantic import BaseModel, Field
 from typing import Optional
+from app.schemas.claim import DocumentExtraction
 
-
-class DocumentExtraction(BaseModel):
-
-    patient_name: Optional[str] = None
-    policy_number: Optional[str] = None
-    hospital_name: Optional[str] = None
-
-    admission_date: Optional[str] = None
-    discharge_date: Optional[str] = None
-
-    diagnosis: Optional[str] = None
-
-    bill_number: Optional[str] = None
-    total_bill_amount: Optional[float] = None
-
-    sum_insured: Optional[float] = None
-    policy_start_date: Optional[str] = None
-    policy_end_date: Optional[str] = None
-
-    missing_fields: list[str] = Field(default_factory=list)
 
 
 from langchain_groq import ChatGroq
