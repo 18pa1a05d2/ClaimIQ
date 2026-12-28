@@ -21,3 +21,11 @@ class ClaimState(TypedDict):
     # Workflow management
     processing_status: str
     errors: list
+
+    # guardrail information
+    guardrail_status: str
+    guardrail_errors: list[str]
+
+    # Output Guardrail
+    output_guardrail_status: str
+    output_guardrail_errors: list[str]  

@@ -223,9 +223,6 @@ def process_claim(
             for c in historical_claims
         ]
 
-        print("CLAIM DETAILS:", claim_details)
-        print("CLAIM DETAIL KEYS:", claim_details.keys())
-
         # 9. Prepare initial LangGraph State
         initial_state = {
 
@@ -237,7 +234,7 @@ def process_claim(
 
             "extracted_documents": extracted_documents,
 
-            "historical_claims": historical_claims
+            "historical_claims": historical_claims,
         }
 
          # 10. Initialize and execute Claim Workflow

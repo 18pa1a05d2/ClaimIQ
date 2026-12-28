@@ -9,6 +9,8 @@ from app.workflows.nodes.eligibility_huma_review_node import eligibility_human_r
 from app.workflows.nodes.fraud_human_review_node import fraud_human_review_node
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
+from app.workflows.nodes.input_guardrail_node import input_guardrail_node
+from app.workflows.nodes.output_guardrail_node import output_guardrail_node
 checkpointer = InMemorySaver()
 def check_eligibility_review(state: ClaimState):
 
@@ -52,6 +54,20 @@ def check_fraud_human_response(state: ClaimState):
         return "claim_assessment"
 
     return "end"
+
+def route_after_input_guardrail(state):
+
+    if state["guardrail_status"] == "FAILED":
+        return "end"
+
+    return "document_extraction"
+
+def route_after_output_guardrail(state: ClaimState):
+
+    if state.get("output_guardrail_status") == "FAILED":
+        return "review"
+
+    return "end"
 class ClaimWorkFlow:
     def __init__(self):
         #1. Intialize graph
@@ -64,9 +80,16 @@ class ClaimWorkFlow:
         workflow.add_node("claim_assessment", claim_assessment_node)
         workflow.add_node("eligibility_human_review",eligibility_human_review_node)
         workflow.add_node("fraud_human_review",fraud_human_review_node)
+        workflow.add_node("input_guardrail", input_guardrail_node)
+        workflow.add_node("output_guardrail", output_guardrail_node)
 
         #3. Define Execution Sequence
-        workflow.add_edge(START, "document_extraction")
+        workflow.add_edge(START, "input_guardrail")
+        workflow.add_conditional_edges("input_guardrail", route_after_input_guardrail,
+                {
+                    "document_extraction": "document_extraction",
+                    "end": END
+                })
         workflow.add_edge("document_extraction","eligibility")
         workflow.add_conditional_edges(
             "eligibility",
@@ -86,12 +109,21 @@ class ClaimWorkFlow:
             }
         )
         workflow.add_conditional_edges("fraud_human_review",check_fraud_human_response,
-        {
-            "claim_assessment": "claim_assessment",
-            "end": END
-        }
-)
-        workflow.add_edge("claim_assessment", END)
+            {
+                "claim_assessment": "claim_assessment",
+                "end": END
+            }
+        )
+        workflow.add_edge("claim_assessment","output_guardrail")
+
+        workflow.add_conditional_edges(
+            "output_guardrail",
+            route_after_output_guardrail,
+            {
+                "end": END,
+                "review": END
+            }
+        )
 
         #4. Compile graph
         self.app = workflow.compile(checkpointer=checkpointer)
