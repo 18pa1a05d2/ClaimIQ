@@ -1,0 +1,13 @@
+{
+    "test_case_id": "claim_001",
+    "claim_id": 12,
+    "claim_number": "CLM20260002",
+    "policy_id": 1,
+    "policy_number": "POL1001",
+    "customer_id": 1,
+    "documents": {
+        "policy": "policy.pdf",
+        "hospital_bill": "hospital_bill.pdf",
+        "discharge_summary": "discharge_summary.pdf"
+    }
+}

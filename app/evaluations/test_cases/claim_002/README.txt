@@ -1,0 +1,1 @@
+ClaimIQ Claim 2 sample: CLM1002, Rahul Sharma, POL1001. Policy and claim details are from the supplied dataset. Hospital name, itemized charges, and medical/admission/discharge narrative are synthetic. Bill total is INR 75,000. No final claim decision or diagnosis is asserted.

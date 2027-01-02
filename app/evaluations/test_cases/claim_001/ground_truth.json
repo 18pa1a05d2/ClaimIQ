@@ -1,0 +1,29 @@
+{
+  "test_case_id": "claim_001",
+  "claim_id": 12,
+  "claim_number": "CLM20260002",
+  "customer_id": 1,
+  "customer_name": "Rahul Sharma",
+  "policy_id": 1,
+  "policy_number": "POL1001",
+  "policy_type": "HEALTH",
+  "coverage_amount": 500000,
+  "policy_start_date": "2026-01-01",
+  "policy_end_date": "2026-12-31",
+  "policy_status": "ACTIVE",
+  "incident_date": "2026-12-20",
+  "claim_amount": 25000.5,
+  "claim_description": "Hospitalization claim due to an accident",
+  "bill_total": 25000.5,
+  "documents_present": [
+    "policy.pdf",
+    "hospital_bill.pdf",
+    "discharge_summary.pdf"
+  ],
+  "notes": [
+    "Customer, policy and claim values are from the supplied dataset.",
+    "Hospital name and bill line items are synthetic; line items sum to the supplied claim amount.",
+    "Admission/discharge dates are illustrative assumptions, not database facts.",
+    "No exclusions, waiting periods, deductible, diagnosis or payable amount are asserted."
+  ]
+}

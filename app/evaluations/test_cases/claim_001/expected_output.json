@@ -1,0 +1,15 @@
+{
+  "test_case_id": "claim_001",
+  "expected_results": {
+    "document_extraction": {
+      "policy_number": "POL1001",
+      "patient_name": "Rahul Sharma",
+      "hospital_name": "Apollo Hospitals",
+      "admission_date": "2026-12-10",
+      "discharge_date": "2026-12-14",
+      "claimed_amount": 50000.00,
+      "diagnosis": "Acute appendicitis",
+      "document_completeness": "COMPLETE"
+    }
+  }
+}

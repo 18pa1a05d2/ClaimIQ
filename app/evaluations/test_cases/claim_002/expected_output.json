@@ -1,0 +1,15 @@
+{
+  "test_case_id": "claim_002",
+  "expected_results": {
+    "document_extraction": {
+      "policy_number": "POL1002",
+      "patient_name": "Priya Sharma",
+      "hospital_name": "City Care Hospital",
+      "admission_date": "2026-12-20",
+      "discharge_date": "2026-12-25",
+      "claimed_amount": 150000.00,
+      "diagnosis": "Cardiac treatment",
+      "document_completeness": "COMPLETE"
+    }
+  }
+}
