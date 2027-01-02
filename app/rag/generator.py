@@ -2,6 +2,8 @@
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from app.schemas.claim import EligibilityResult
+from dotenv import load_dotenv
+load_dotenv()
 
 
 llm = ChatGroq(
